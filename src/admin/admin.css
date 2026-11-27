@@ -1,0 +1,48 @@
+/* Base global del panel web (igual que el mockup) */
+body { margin: 0; background: #F6F3EE; }
+a { color: #1E3A8A; }
+a:hover { color: #152a66; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #1E3A8A; outline-offset: 2px; }
+.bi-aside :focus-visible { outline-color: #FFFFFF; }
+
+/* Estructura: menú lateral + contenido. En pantallas angostas el menú pasa a desplegable (RNF-08). */
+/* Expo bloquea el scroll del <body> en la web, así que cada pantalla del panel es su propio contenedor con scroll. */
+.bi-scroll { height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.bi-shell { min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F3EE; font-family: Inter, system-ui, sans-serif; color: #1A1A1A; }
+.bi-aside { flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #141414; padding: 0 14px 24px; display: flex; flex-direction: column; gap: 22px; }
+.bi-aside-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.bi-nav { display: flex; flex-direction: column; gap: 2px; }
+.bi-menu-btn { display: none; }
+.bi-contenido { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; }
+.bi-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 36px; background: #FFFFFF; border-bottom: 1px solid #E6E1D9; }
+.bi-main { padding: 28px 36px 44px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; width: 100%; max-width: 1280px; }
+.bi-usuario-texto { display: flex; flex-direction: column; }
+.bi-tabla { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* En escritorio el menú lateral se queda fijo mientras baja el contenido. */
+@media (min-width: 901px) {
+  .bi-aside { position: sticky; top: 0; align-self: flex-start; min-height: 100vh; max-height: 100vh; overflow-y: auto; }
+}
+@media (max-width: 900px) {
+  .bi-shell { align-content: flex-start; }
+  .bi-aside { flex-basis: 100%; padding-bottom: 14px; gap: 12px; }
+  .bi-menu-btn { display: inline-flex; }
+  .bi-nav { display: none; }
+  .bi-nav.abierto { display: flex; }
+  .bi-header { padding: 16px 20px; }
+  .bi-main { padding: 20px 16px 36px; gap: 18px; }
+}
+@media (max-width: 480px) {
+  .bi-usuario-texto { display: none; }
+  .bi-header h1 { font-size: 32px !important; }
+}
+
+/* Modales */
+.bi-modal-fondo { position: fixed; inset: 0; background: rgba(20,20,20,0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.bi-modal { width: 100%; max-width: 520px; max-height: calc(100vh - 40px); overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 40px rgba(20,20,20,0.25); }
+@media (max-width: 480px) { .bi-modal { padding: 22px 18px; } }
+
+.bi-oculto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@keyframes bi-giro { to { transform: rotate(360deg); } }
